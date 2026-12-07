@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Live transcript</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>" />
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #0b0d12;
+    color: #e8ebf2;
+    font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 9vh 24px 5vh;
+  }
+
+  #start {
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 16px 44px;
+    border: 1px solid #ffd166;
+    border-radius: 999px;
+    background: #ffd166;
+    color: #241a00;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, transform .06s ease;
+  }
+  #start:hover { background: #ffdf8d; }
+  #start:active { transform: translateY(1px); }
+  #start:disabled { opacity: .55; cursor: default; transform: none; }
+  #start.listening {
+    background: transparent;
+    color: #e8ebf2;
+    border-color: #3a4152;
+  }
+
+  #status {
+    margin: 14px 0 0;
+    min-height: 1.5em;
+    color: #8b93a7;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  #status.error { color: #f87171; }
+
+  #words {
+    width: 100%;
+    max-width: 680px;
+    flex: 1;
+    margin-top: 40px;
+    overflow-y: auto;
+    font-size: 21px;
+    line-height: 1.6;
+  }
+  #words p { margin: 0 0 .6em; }
+  #live { color: #ffd166; }
+  #live::after {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 1.05em;
+    margin-left: 2px;
+    vertical-align: -2px;
+    background: #ffd166;
+    animation: blink 1.1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+  <button id="start" type="button">Start</button>
+  <p id="status">Press Start, allow the microphone, then speak.</p>
+
+  <section id="words" aria-live="polite">
+    <div id="lines"></div>
+    <p id="live" hidden></p>
+  </section>
+
+<!-- No bundler: the import map points the bare specifier at the vendored ESM build,
+     which resolves its own .wasm and .mjs siblings relative to that URL. -->
+<script type="importmap">
+{
+  "imports": {
+    "@moonshine-ai/moonshine-wasm": "./vendor/moonshine/index.js"
+  }
+}
+</script>
+<script type="module" src="./app.js"></script>
+
+<script>
+  // Opened straight from disk, the module never runs (browsers refuse ES module
+  // imports over file://). Say so, rather than leaving a dead button on screen.
+  setTimeout(function () {
+    if (window.__appReady) return;
+    var el = document.getElementById('status');
+    el.textContent = 'This page needs the local server - double-click run.bat and use http://localhost:5173';
+    el.className = 'error';
+  }, 2500);
+</script>
+</body>
+</html>

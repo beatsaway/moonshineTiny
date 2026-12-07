@@ -1,0 +1,9 @@
+# Cross-origin isolation, required for SharedArrayBuffer (and therefore for the
+# multithreaded WASM build). Same two headers server.mjs sends locally.
+#
+# Cloudflare Pages and Netlify both read this file. GitHub Pages does not
+# support custom response headers at all, which is why it cannot host this app.
+
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
